@@ -14,7 +14,10 @@ export const MAX_SCAN_DEPTH = 12
 export const CATEGORY_DIR_RE = /^\d{2}-/
 
 export function toPosixPath(filePath) {
-  return String(filePath ?? '').split(path.sep).join('/')
+  // 不能按 path.sep 拆分：在 Linux（path.sep === '/'）上索引里的 Windows 反斜杠不会被替换，
+  // 索引目录与磁盘相对路径就对不上，会误报「索引有记录但磁盘没有」+「磁盘有但索引没有」。
+  // 反斜杠在 posix 文件名里几乎不出现，统一按字面量替换，两个平台结果一致。
+  return String(filePath ?? '').replace(/\\/g, '/')
 }
 
 /** 把索引里的相对目录统一成 posix 形式（索引使用 Windows 反斜杠）。 */
