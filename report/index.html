@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="generator" content="skill-library-health 1.0.0">
+<title>技能库健康看板 · skill-library-health</title>
+<style>
+:root {
+  --bg: #0d1117; --panel: #161b22; --panel-2: #1c2430; --line: #30363d;
+  --text: #e6edf3; --muted: #8b949e; --accent: #2f81f7;
+  --green: #3fb950; --yellow: #d29922; --red: #f85149; --purple: #a371f7;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.6 "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+.hero { padding: 48px 0 28px; border-bottom: 1px solid var(--line); background: radial-gradient(900px 320px at 15% -10%, rgba(47,129,247,.22), transparent 70%); }
+.eyebrow { margin: 0 0 8px; letter-spacing: .18em; font-size: 12px; color: var(--accent); }
+h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.01em; }
+.lead { margin: 0 0 18px; color: var(--muted); max-width: 760px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.meta strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.grade { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #0d1117; }
+.grade-A { background: var(--green); } .grade-B { background: #58a6ff; } .grade-C { background: var(--yellow); } .grade-D { background: var(--red); color: #fff; }
+main { padding: 8px 0 56px; }
+section { margin-top: 38px; }
+h2 { margin: 0 0 14px; font-size: 20px; }
+h2 .muted { font-weight: 400; }
+.muted { color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.card-label { margin: 0; color: var(--muted); font-size: 13px; }
+.card-value { margin: 4px 0 2px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card-hint { margin: 0; color: var(--muted); font-size: 12px; }
+.card-bad { border-color: rgba(248,81,73,.5); } .card-bad .card-value { color: var(--red); }
+.card-warn { border-color: rgba(210,153,34,.5); } .card-warn .card-value { color: var(--yellow); }
+.card-good .card-value { color: var(--green); }
+.card-score .card-value { color: var(--accent); }
+.bars { display: grid; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(120px, 3fr) 44px 48px minmax(120px, 1.2fr); gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; }
+.bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.bar-track { height: 9px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: linear-gradient(90deg, #1f6feb, #58a6ff); border-radius: 999px; }
+.bar-fill-warn { background: linear-gradient(90deg, #9e6a03, var(--yellow)); }
+.bar-value, .bar-share { font-variant-numeric: tabular-nums; text-align: right; font-size: 13px; }
+.bar-share { color: var(--muted); }
+.bar-issues { font-size: 12px; color: var(--muted); text-align: right; }
+.bar-issues.has-issues { color: var(--yellow); }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+th { background: var(--panel-2); color: var(--muted); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.note { color: var(--muted); min-width: 220px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge-error { background: rgba(248,81,73,.16); color: #ff7b72; border: 1px solid rgba(248,81,73,.4); }
+.badge-warn { background: rgba(210,153,34,.16); color: #e3b341; border: 1px solid rgba(210,153,34,.4); }
+.badge-info { background: rgba(163,113,247,.16); color: #c297ff; border: 1px solid rgba(163,113,247,.4); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 0 0 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.filters label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.filters select, .filters input { min-width: 150px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; }
+.filters input { min-width: 220px; }
+.filters button { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.filters button:hover { border-color: var(--accent); }
+.table-wrap { max-height: 620px; overflow: auto; border-radius: 12px; }
+.table-wrap table { border-radius: 0; }
+.table-wrap th { position: sticky; top: 0; z-index: 1; }
+td code { font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; color: #79c0ff; word-break: break-all; }
+td .row-note { color: var(--muted); font-size: 12px; }
+.empty { padding: 26px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; }
+.section-note { margin: -4px 0 12px; color: var(--muted); font-size: 13px; }
+.boundary { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.boundary li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+.boundary strong { color: var(--accent); font-weight: 600; }
+footer { padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+@media (max-width: 720px) {
+  .bar-row { grid-template-columns: 1fr 2fr 40px 44px; }
+  .bar-issues { display: none; }
+  .filters select, .filters input { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">SKILL LIBRARY HEALTH</p>
+    <h1>技能库健康看板</h1>
+    <p class="lead">只读扫描技能库，汇总 SKILL.md 完整性、相对引用与索引一致性。单文件离线看板，不发起任何外部请求。</p>
+    <ul class="meta">
+      <li>技能 <strong>179</strong> 个</li>
+      <li>分类 <strong>14</strong> 个</li>
+      <li>Markdown 文件 <strong>1795</strong> 个</li>
+      <li>健康分 <strong>84.5</strong> / 100 <span class="grade grade-C">C</span></li>
+      <li>生成时间 <time datetime="2026-12-09T10:40:37.488Z">2026-12-09T10:40:37.488Z</time>（UTC）</li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="overview-title">
+    <h2 id="overview-title">关键指标</h2>
+    <div class="cards">
+<article class="card">
+        <p class="card-label">技能总数</p>
+        <p class="card-value">179</p>
+        <p class="card-hint">14 个分类</p>
+      </article>
+<article class="card card-score">
+        <p class="card-label">健康分</p>
+        <p class="card-value">84.5 / 100</p>
+        <p class="card-hint">等级 C</p>
+      </article>
+<article class="card card-bad">
+        <p class="card-label">相对引用断链</p>
+        <p class="card-value">29</p>
+        <p class="card-hint">本地链接 1724 条</p>
+      </article>
+<article class="card card-warn">
+        <p class="card-label">SKILL.md 过短</p>
+        <p class="card-value">1</p>
+        <p class="card-hint">阈值 500 字符</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">SKILL.md 缺失</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">索引有记录但磁盘缺失</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">frontmatter 问题</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">缺失 0 · 无效 0</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">重复技能名</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">大小写不敏感</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">空分类</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">目录或索引声明为空</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">未入索引技能</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">磁盘有但索引无</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">大小写不一致链接</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">Windows 通过、Linux 断链</p>
+      </article>
+<article class="card card-good">
+        <p class="card-label">绝对路径链接</p>
+        <p class="card-value">0</p>
+        <p class="card-hint">换机器即失效</p>
+      </article>
+<article class="card card-warn">
+        <p class="card-label">有问题的技能</p>
+        <p class="card-value">9</p>
+        <p class="card-hint">干净技能 170 个</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="category-title">
+    <h2 id="category-title">分类分布</h2>
+    <div class="bars">
+<div class="bar-row">
+        <span class="bar-label" title="00-通用技能">00-通用技能</span>
+        <span class="bar-track"><span class="bar-fill bar-fill-warn" style="width:100%"></span></span>
+        <span class="bar-value">38</span>
+        <span class="bar-share">21%</span>
+        <span class="bar-issues has-issues">断链 2 · 过短 1</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="01-图片与游戏素材">01-图片与游戏素材</span>
+        <span class="bar-track"><span class="bar-fill" style="width:18%"></span></span>
+        <span class="bar-value">7</span>
+        <span class="bar-share">4%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="02-微信小程序">02-微信小程序</span>
+        <span class="bar-track"><span class="bar-fill" style="width:11%"></span></span>
+        <span class="bar-value">4</span>
+        <span class="bar-share">2%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="03-桌面应用与桌宠">03-桌面应用与桌宠</span>
+        <span class="bar-track"><span class="bar-fill" style="width:13%"></span></span>
+        <span class="bar-value">5</span>
+        <span class="bar-share">3%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="04-本地网页工具交付">04-本地网页工具交付</span>
+        <span class="bar-track"><span class="bar-fill" style="width:16%"></span></span>
+        <span class="bar-value">6</span>
+        <span class="bar-share">3%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="05-Windows桌面工具">05-Windows桌面工具</span>
+        <span class="bar-track"><span class="bar-fill" style="width:5%"></span></span>
+        <span class="bar-value">2</span>
+        <span class="bar-share">1%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="06-翻译与双语文档">06-翻译与双语文档</span>
+        <span class="bar-track"><span class="bar-fill" style="width:11%"></span></span>
+        <span class="bar-value">4</span>
+        <span class="bar-share">2%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="07-游戏开发">07-游戏开发</span>
+        <span class="bar-track"><span class="bar-fill" style="width:3%"></span></span>
+        <span class="bar-value">1</span>
+        <span class="bar-share">1%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="08-办公文档">08-办公文档</span>
+        <span class="bar-track"><span class="bar-fill bar-fill-warn" style="width:76%"></span></span>
+        <span class="bar-value">29</span>
+        <span class="bar-share">16%</span>
+        <span class="bar-issues has-issues">断链 2</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="09-设计与创意">09-设计与创意</span>
+        <span class="bar-track"><span class="bar-fill bar-fill-warn" style="width:84%"></span></span>
+        <span class="bar-value">32</span>
+        <span class="bar-share">18%</span>
+        <span class="bar-issues has-issues">断链 8</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="10-网站与部署">10-网站与部署</span>
+        <span class="bar-track"><span class="bar-fill bar-fill-warn" style="width:84%"></span></span>
+        <span class="bar-value">32</span>
+        <span class="bar-share">18%</span>
+        <span class="bar-issues has-issues">断链 16</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="11-开发辅助">11-开发辅助</span>
+        <span class="bar-track"><span class="bar-fill bar-fill-warn" style="width:24%"></span></span>
+        <span class="bar-value">9</span>
+        <span class="bar-share">5%</span>
+        <span class="bar-issues has-issues">断链 1</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="12-平台集成">12-平台集成</span>
+        <span class="bar-track"><span class="bar-fill" style="width:24%"></span></span>
+        <span class="bar-value">9</span>
+        <span class="bar-share">5%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+<div class="bar-row">
+        <span class="bar-label" title="13-外部开源资源">13-外部开源资源</span>
+        <span class="bar-track"><span class="bar-fill" style="width:3%"></span></span>
+        <span class="bar-value">1</span>
+        <span class="bar-share">1%</span>
+        <span class="bar-issues">无问题</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="types-title">
+    <h2 id="types-title">问题类型统计</h2>
+    <p class="section-note">健康分 = 100 − Σ min(单类扣分上限, 单条权重 × 数量)；A≥95，B≥85，C≥70，D&lt;70。</p>
+<table class="issue-types">
+      <thead><tr><th>级别</th><th>检查项</th><th>数量</th><th>扣分</th><th>口径</th></tr></thead>
+      <tbody><tr>
+        <td><span class="badge badge-error">错误</span></td>
+        <td>SKILL.md 缺失</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">索引里有记录，但磁盘上找不到该技能目录或 SKILL.md。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-error">错误</span></td>
+        <td>相对引用断链</td>
+        <td class="num">29</td>
+        <td class="num">-14.5</td>
+        <td class="note">Markdown 相对链接/图片在技能库内找不到目标文件。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-warn">警告</span></td>
+        <td>SKILL.md 过短</td>
+        <td class="num">1</td>
+        <td class="num">-1</td>
+        <td class="note">SKILL.md 字符数低于阈值，可能缺少适用边界或操作步骤。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-error">错误</span></td>
+        <td>frontmatter 缺失</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">SKILL.md 顶部没有 `---` 包围的 YAML frontmatter。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-error">错误</span></td>
+        <td>frontmatter 无效</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">frontmatter 未闭合，或缺少 name / description。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-warn">警告</span></td>
+        <td>名称与索引不一致</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">frontmatter name 与索引记录 name 不同，可能导致按名检索失效。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-error">错误</span></td>
+        <td>重复技能名</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">多个技能使用同一 name（大小写不敏感）。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-warn">警告</span></td>
+        <td>空分类</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">分类目录或索引声明的分类下没有任何技能。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-warn">警告</span></td>
+        <td>未入索引技能</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">磁盘上存在 SKILL.md，但索引里没有对应记录。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-warn">警告</span></td>
+        <td>索引计数不一致</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">索引的 skillCount 字段与 skills 数组实际条数不一致。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-warn">警告</span></td>
+        <td>链接大小写不一致</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">目标在 Windows 上存在，但大小写与磁盘不一致；推到 Linux/Pages 会断链。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-error">错误</span></td>
+        <td>链接含本机绝对路径</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">链接目标是本机绝对路径（盘符 / UNC / file:），换机器即失效。</td>
+      </tr>
+<tr>
+        <td><span class="badge badge-info">提示</span></td>
+        <td>链接越出技能库</td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="note">相对链接经 `..` 解析后越出技能库根目录。</td>
+      </tr></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="detail-title">
+    <h2 id="detail-title">问题明细 <span class="muted" id="detail-count">（全部类型）</span></h2>
+    <div class="filters">
+      <label>类型<select id="filter-type"><option value="all">全部类型</option><option value="missing-skill-md">SKILL.md 缺失（0）</option><option value="dead-link">相对引用断链（29）</option><option value="short-skill-md">SKILL.md 过短（1）</option><option value="frontmatter-missing">frontmatter 缺失（0）</option><option value="frontmatter-invalid">frontmatter 无效（0）</option><option value="name-mismatch">名称与索引不一致（0）</option><option value="duplicate-name">重复技能名（0）</option><option value="empty-category">空分类（0）</option><option value="orphan-skill">未入索引技能（0）</option><option value="index-count-mismatch">索引计数不一致（0）</option><option value="case-mismatch-link">链接大小写不一致（0）</option><option value="absolute-path-link">链接含本机绝对路径（0）</option><option value="outside-library-link">链接越出技能库（0）</option></select></label>
+      <label>分类<select id="filter-category"><option value="all">全部分类</option><option value="00-通用技能">00-通用技能（38）</option><option value="01-图片与游戏素材">01-图片与游戏素材（7）</option><option value="02-微信小程序">02-微信小程序（4）</option><option value="03-桌面应用与桌宠">03-桌面应用与桌宠（5）</option><option value="04-本地网页工具交付">04-本地网页工具交付（6）</option><option value="05-Windows桌面工具">05-Windows桌面工具（2）</option><option value="06-翻译与双语文档">06-翻译与双语文档（4）</option><option value="07-游戏开发">07-游戏开发（1）</option><option value="08-办公文档">08-办公文档（29）</option><option value="09-设计与创意">09-设计与创意（32）</option><option value="10-网站与部署">10-网站与部署（32）</option><option value="11-开发辅助">11-开发辅助（9）</option><option value="12-平台集成">12-平台集成（9）</option><option value="13-外部开源资源">13-外部开源资源（1）</option></select></label>
+      <label>级别<select id="filter-severity">
+        <option value="all">全部级别</option>
+        <option value="error">错误</option>
+        <option value="warn">警告</option>
+        <option value="info">提示</option>
+      </select></label>
+      <label>搜索<input id="filter-query" type="search" placeholder="技能 / 文件 / 目标，输入即筛" autocomplete="off"></label>
+      <button id="filter-reset" type="button">重置筛选</button>
+    </div>
+    <div class="table-wrap">
+        <table class="detail-table">
+          <thead>
+            <tr><th>级别</th><th>类型</th><th>分类</th><th>技能</th><th>位置</th><th>目标 / 说明</th></tr>
+          </thead>
+          <tbody id="detail-rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="detail-empty" hidden>没有匹配的问题。</p>
+    <p class="section-note">明细已全量列在下方（每类上限 100 条）。</p>
+    <noscript><p class="section-note">当前浏览器未启用 JavaScript：上方为服务端渲染的聚合结果，明细筛选不可用。</p></noscript>
+  </section>
+
+  <section aria-labelledby="boundary-title">
+    <h2 id="boundary-title">口径与边界</h2>
+    <ul class="boundary">
+      <li><strong>只读</strong>：扫描过程不修改技能库任何文件；被扫描目录以只读方式打开。</li>
+      <li><strong>扫描范围</strong>：技能库根目录下所有含 SKILL.md 的目录（支持嵌套）；跳过 .git / .github / _备份 / _整理记录 / node_modules，不跟随符号链接，深度上限 12 层。</li>
+      <li><strong>链接检查</strong>：仅 Markdown 行内链接与图片；跳过围栏代码块、行内代码、HTML 注释；外部链接、锚点链接不检查。</li>
+      <li><strong>过短阈值</strong>：SKILL.md 字符数低于 500 视为过短（默认值，可用 --short-threshold 调整）。</li>
+      <li><strong>明细上限</strong>：每类问题最多输出 100 条明细，聚合数字不受截断影响。</li>
+      <li><strong>隐私</strong>：公开产物只含聚合数字与相对路径/文件名，不含技能正文、描述原文与本机绝对路径。</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>工具：skill-library-health v1.0.0 · 数据 schema：skill-health-1 · 模式：index+scan</p>
+    <p>本页为单文件离线看板：样式、脚本、数据全部内联，不加载任何外部资源，可直接从磁盘双击打开。</p>
+  </div>
+</footer>
+<script type="application/json" id="health-data">{"schema":"skill-health-1","tool":{"name":"skill-library-health","version":"1.0.0"},"generatedAt":"2026-12-09T10:40:37.488Z","mode":"index+scan","options":{"shortThreshold":500,"maxDetails":100,"detailsCapped":false},"source":{"indexProvided":true,"indexVersion":"1.0.0","indexGenerated":"2026-12-09T12:31:23","indexDeclaredSkillCount":179,"indexEntries":179,"indexDuplicateContentGroups":0,"indexEntriesWithoutSkill":0,"unitsWithoutIndex":0},"health":{"score":84.5,"grade":"C","totalDeduction":15.5,"deductions":[{"type":"dead-link","label":"相对引用断链","count":29,"points":14.5},{"type":"short-skill-md","label":"SKILL.md 过短","count":1,"points":1}],"formula":"score = max(0, 100 - Σ min(cap, per × issueCount))；单类扣分保留 2 位小数，总分保留 1 位小数；A≥95，B≥85，C≥70，D\u003c70"},"aggregates":{"skills":179,"categories":14,"markdownFiles":1795,"links":{"total":2516,"local":1724,"external":665,"anchor":127,"empty":0,"absolute":0,"image":27},"skillMd":{"totalChars":1395747,"avgChars":7797,"medianChars":6147,"minChars":397,"maxChars":36574,"shortThreshold":500},"issues":{"deadLinks":29,"shortSkillMd":1,"missingSkillMd":0,"frontmatterMissing":0,"frontmatterInvalid":0,"nameMismatch":0,"duplicateNames":0,"emptyCategories":0,"orphanSkills":0,"indexCountMismatch":0,"caseMismatchLinks":0,"absolutePathLinks":0,"outsideLibraryLinks":0,"skillsWithIssues":9,"cleanSkills":170},"scanSkipped":{"excludedDirs":5,"symlinks":2,"tooDeep":0}},"categories":[{"category":"00-通用技能","skills":38,"share":0.2123,"shortSkillMd":1,"deadLinks":2,"frontmatterIssues":0},{"category":"01-图片与游戏素材","skills":7,"share":0.0391,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"02-微信小程序","skills":4,"share":0.0223,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"03-桌面应用与桌宠","skills":5,"share":0.0279,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"04-本地网页工具交付","skills":6,"share":0.0335,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"05-Windows桌面工具","skills":2,"share":0.0112,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"06-翻译与双语文档","skills":4,"share":0.0223,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"07-游戏开发","skills":1,"share":0.0056,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"08-办公文档","skills":29,"share":0.162,"shortSkillMd":0,"deadLinks":2,"frontmatterIssues":0},{"category":"09-设计与创意","skills":32,"share":0.1788,"shortSkillMd":0,"deadLinks":8,"frontmatterIssues":0},{"category":"10-网站与部署","skills":32,"share":0.1788,"shortSkillMd":0,"deadLinks":16,"frontmatterIssues":0},{"category":"11-开发辅助","skills":9,"share":0.0503,"shortSkillMd":0,"deadLinks":1,"frontmatterIssues":0},{"category":"12-平台集成","skills":9,"share":0.0503,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0},{"category":"13-外部开源资源","skills":1,"share":0.0056,"shortSkillMd":0,"deadLinks":0,"frontmatterIssues":0}],"issueTypes":[{"type":"missing-skill-md","label":"SKILL.md 缺失","severity":"error","count":0,"deduction":0,"note":"索引里有记录，但磁盘上找不到该技能目录或 SKILL.md。"},{"type":"dead-link","label":"相对引用断链","severity":"error","count":29,"deduction":14.5,"note":"Markdown 相对链接/图片在技能库内找不到目标文件。"},{"type":"short-skill-md","label":"SKILL.md 过短","severity":"warn","count":1,"deduction":1,"note":"SKILL.md 字符数低于阈值，可能缺少适用边界或操作步骤。"},{"type":"frontmatter-missing","label":"frontmatter 缺失","severity":"error","count":0,"deduction":0,"note":"SKILL.md 顶部没有 `---` 包围的 YAML frontmatter。"},{"type":"frontmatter-invalid","label":"frontmatter 无效","severity":"error","count":0,"deduction":0,"note":"frontmatter 未闭合，或缺少 name / description。"},{"type":"name-mismatch","label":"名称与索引不一致","severity":"warn","count":0,"deduction":0,"note":"frontmatter name 与索引记录 name 不同，可能导致按名检索失效。"},{"type":"duplicate-name","label":"重复技能名","severity":"error","count":0,"deduction":0,"note":"多个技能使用同一 name（大小写不敏感）。"},{"type":"empty-category","label":"空分类","severity":"warn","count":0,"deduction":0,"note":"分类目录或索引声明的分类下没有任何技能。"},{"type":"orphan-skill","label":"未入索引技能","severity":"warn","count":0,"deduction":0,"note":"磁盘上存在 SKILL.md，但索引里没有对应记录。"},{"type":"index-count-mismatch","label":"索引计数不一致","severity":"warn","count":0,"deduction":0,"note":"索引的 skillCount 字段与 skills 数组实际条数不一致。"},{"type":"case-mismatch-link","label":"链接大小写不一致","severity":"warn","count":0,"deduction":0,"note":"目标在 Windows 上存在，但大小写与磁盘不一致；推到 Linux/Pages 会断链。"},{"type":"absolute-path-link","label":"链接含本机绝对路径","severity":"error","count":0,"deduction":0,"note":"链接目标是本机绝对路径（盘符 / UNC / file:），换机器即失效。"},{"type":"outside-library-link","label":"链接越出技能库","severity":"info","count":0,"deduction":0,"note":"相对链接经 `..` 解析后越出技能库根目录。"}],"findings":{"missingSkillMd":[],"deadLinks":[{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"00-通用技能/Superpowers 开发流程","skillRel":"00-通用技能/Superpowers 开发流程","category":"00-通用技能","file":"00-通用技能/Superpowers 开发流程/上游README.md","line":222,"column":18,"target":"docs/README.kimi.md","form":"link","resolvedPath":"00-通用技能/Superpowers 开发流程/docs/README.kimi.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"00-通用技能/Superpowers 开发流程","skillRel":"00-通用技能/Superpowers 开发流程","category":"00-通用技能","file":"00-通用技能/Superpowers 开发流程/上游README.md","line":235,"column":18,"target":"docs/README.opencode.md","form":"link","resolvedPath":"00-通用技能/Superpowers 开发流程/docs/README.opencode.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"08-办公文档/PPT原生生成与改稿","skillRel":"08-办公文档/PPT原生生成与改稿","category":"08-办公文档","file":"08-办公文档/PPT原生生成与改稿/SKILL.md","line":44,"column":7,"target":"upstream/skills/ppt-master/SKILL.md","form":"link","resolvedPath":"08-办公文档/PPT原生生成与改稿/upstream/skills/ppt-master/SKILL.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"08-办公文档/PPT原生生成与改稿","skillRel":"08-办公文档/PPT原生生成与改稿","category":"08-办公文档","file":"08-办公文档/PPT原生生成与改稿/SKILL.md","line":46,"column":10,"target":"upstream/skills/ppt-master/requirements.txt","form":"link","resolvedPath":"08-办公文档/PPT原生生成与改稿/upstream/skills/ppt-master/requirements.txt","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Hallmark 页面设计","skillRel":"09-设计与创意/Hallmark 页面设计","category":"09-设计与创意","file":"09-设计与创意/Hallmark 页面设计/上游README.md","line":59,"column":197,"target":"skills/hallmark/references/themes/","form":"link","resolvedPath":"09-设计与创意/Hallmark 页面设计/skills/hallmark/references/themes","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Impeccable 界面打磨","skillRel":"09-设计与创意/Impeccable 界面打磨","category":"09-设计与创意","file":"09-设计与创意/Impeccable 界面打磨/上游README.md","line":109,"column":335,"target":"docs/VSCODE-EXTENSION.md","form":"link","resolvedPath":"09-设计与创意/Impeccable 界面打磨/docs/VSCODE-EXTENSION.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Impeccable 界面打磨","skillRel":"09-设计与创意/Impeccable 界面打磨","category":"09-设计与创意","file":"09-设计与创意/Impeccable 界面打磨/上游README.md","line":213,"column":137,"target":"docs/DEVELOP.md","form":"link","resolvedPath":"09-设计与创意/Impeccable 界面打磨/docs/DEVELOP.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Impeccable 界面打磨","skillRel":"09-设计与创意/Impeccable 界面打磨","category":"09-设计与创意","file":"09-设计与创意/Impeccable 界面打磨/上游README.md","line":219,"column":17,"target":"LICENSE","form":"link","resolvedPath":"09-设计与创意/Impeccable 界面打磨/LICENSE","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Taste 网页美术方向","skillRel":"09-设计与创意/Taste 网页美术方向","category":"09-设计与创意","file":"09-设计与创意/Taste 网页美术方向/上游README.md","line":76,"column":77,"target":"examples/v2/CREDITS.md","form":"link","resolvedPath":"09-设计与创意/Taste 网页美术方向/examples/v2/CREDITS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Taste 网页美术方向","skillRel":"09-设计与创意/Taste 网页美术方向","category":"09-设计与创意","file":"09-设计与创意/Taste 网页美术方向/上游README.md","line":134,"column":94,"target":"CHANGELOG.md","form":"link","resolvedPath":"09-设计与创意/Taste 网页美术方向/CHANGELOG.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/Taste 网页美术方向","skillRel":"09-设计与创意/Taste 网页美术方向","category":"09-设计与创意","file":"09-设计与创意/Taste 网页美术方向/上游README.md","line":234,"column":1,"target":"LICENSE","form":"link","resolvedPath":"09-设计与创意/Taste 网页美术方向/LICENSE","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"09-设计与创意/交互式可视化画布","skillRel":"09-设计与创意/交互式可视化画布","category":"09-设计与创意","file":"09-设计与创意/交互式可视化画布/references/artifact.md","line":25,"column":106,"target":"/absolute/path/to/my-canvas.canvas.tsx","form":"link","resolvedPath":"absolute/path/to/my-canvas.canvas.tsx","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":56,"column":1,"target":"screenshots/seo-command-demo.gif","form":"image","resolvedPath":"10-网站与部署/Claude SEO 全站审计/screenshots/seo-command-demo.gif","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":60,"column":1,"target":"screenshots/seo-audit-demo.gif","form":"image","resolvedPath":"10-网站与部署/Claude SEO 全站审计/screenshots/seo-audit-demo.gif","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":112,"column":120,"target":"docs/COMMANDS.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/COMMANDS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":191,"column":95,"target":"docs/ARCHITECTURE.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/ARCHITECTURE.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":318,"column":416,"target":"PRIVACY.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/PRIVACY.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":351,"column":22,"target":"extensions/","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/extensions","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":261,"target":"CONTRIBUTORS.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/CONTRIBUTORS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":237,"target":"PRIVACY.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/PRIVACY.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":211,"target":"SECURITY.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/SECURITY.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":81,"target":"docs/ARCHITECTURE.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/ARCHITECTURE.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":50,"target":"docs/COMMANDS.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/COMMANDS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":11,"target":"docs/INSTALLATION.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/INSTALLATION.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":165,"target":"docs/MCP-INTEGRATION.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/MCP-INTEGRATION.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"column":120,"target":"docs/TROUBLESHOOTING.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/docs/TROUBLESHOOTING.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":377,"column":70,"target":"CONTRIBUTING.md","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/CONTRIBUTING.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"10-网站与部署/Claude SEO 全站审计","skillRel":"10-网站与部署/Claude SEO 全站审计","category":"10-网站与部署","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":377,"column":18,"target":"LICENSE","form":"link","resolvedPath":"10-网站与部署/Claude SEO 全站审计/LICENSE","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","skill":"11-开发辅助/安全审计六步法","skillRel":"11-开发辅助/安全审计六步法","category":"11-开发辅助","file":"11-开发辅助/安全审计六步法/上游README.md","line":106,"column":12,"target":"LICENSE","form":"link","resolvedPath":"11-开发辅助/安全审计六步法/LICENSE","note":"目标不存在"}],"shortSkillMd":[{"type":"short-skill-md","label":"SKILL.md 过短","severity":"warn","skill":"00-通用技能/grill-me","skillRel":"00-通用技能/grill-me","category":"00-通用技能","file":"00-通用技能/grill-me/SKILL.md","line":1,"chars":397,"note":"SKILL.md 仅 397 字符（阈值 500）"}],"frontmatterMissing":[],"frontmatterInvalid":[],"nameMismatch":[],"duplicateNames":[],"emptyCategories":[],"orphanSkills":[],"indexCountMismatch":[],"caseMismatchLinks":[],"absolutePathLinks":[],"outsideLibraryLinks":[]},"truncated":{"missingSkillMd":0,"deadLinks":0,"shortSkillMd":0,"frontmatterMissing":0,"frontmatterInvalid":0,"nameMismatch":0,"duplicateNames":0,"emptyCategories":0,"orphanSkills":0,"indexCountMismatch":0,"caseMismatchLinks":0,"absolutePathLinks":0,"outsideLibraryLinks":0},"issues":[{"type":"dead-link","label":"相对引用断链","severity":"error","category":"00-通用技能","skill":"00-通用技能/Superpowers 开发流程","file":"00-通用技能/Superpowers 开发流程/上游README.md","line":222,"target":"docs/README.kimi.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"00-通用技能","skill":"00-通用技能/Superpowers 开发流程","file":"00-通用技能/Superpowers 开发流程/上游README.md","line":235,"target":"docs/README.opencode.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"08-办公文档","skill":"08-办公文档/PPT原生生成与改稿","file":"08-办公文档/PPT原生生成与改稿/SKILL.md","line":44,"target":"upstream/skills/ppt-master/SKILL.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"08-办公文档","skill":"08-办公文档/PPT原生生成与改稿","file":"08-办公文档/PPT原生生成与改稿/SKILL.md","line":46,"target":"upstream/skills/ppt-master/requirements.txt","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Hallmark 页面设计","file":"09-设计与创意/Hallmark 页面设计/上游README.md","line":59,"target":"skills/hallmark/references/themes/","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Impeccable 界面打磨","file":"09-设计与创意/Impeccable 界面打磨/上游README.md","line":109,"target":"docs/VSCODE-EXTENSION.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Impeccable 界面打磨","file":"09-设计与创意/Impeccable 界面打磨/上游README.md","line":213,"target":"docs/DEVELOP.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Impeccable 界面打磨","file":"09-设计与创意/Impeccable 界面打磨/上游README.md","line":219,"target":"LICENSE","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Taste 网页美术方向","file":"09-设计与创意/Taste 网页美术方向/上游README.md","line":76,"target":"examples/v2/CREDITS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Taste 网页美术方向","file":"09-设计与创意/Taste 网页美术方向/上游README.md","line":134,"target":"CHANGELOG.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/Taste 网页美术方向","file":"09-设计与创意/Taste 网页美术方向/上游README.md","line":234,"target":"LICENSE","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"09-设计与创意","skill":"09-设计与创意/交互式可视化画布","file":"09-设计与创意/交互式可视化画布/references/artifact.md","line":25,"target":"/absolute/path/to/my-canvas.canvas.tsx","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":56,"target":"screenshots/seo-command-demo.gif","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":60,"target":"screenshots/seo-audit-demo.gif","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":112,"target":"docs/COMMANDS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":191,"target":"docs/ARCHITECTURE.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":318,"target":"PRIVACY.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":351,"target":"extensions/","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"CONTRIBUTORS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"PRIVACY.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"SECURITY.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"docs/ARCHITECTURE.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"docs/COMMANDS.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"docs/INSTALLATION.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"docs/MCP-INTEGRATION.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":373,"target":"docs/TROUBLESHOOTING.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":377,"target":"CONTRIBUTING.md","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"10-网站与部署","skill":"10-网站与部署/Claude SEO 全站审计","file":"10-网站与部署/Claude SEO 全站审计/上游README.md","line":377,"target":"LICENSE","note":"目标不存在"},{"type":"dead-link","label":"相对引用断链","severity":"error","category":"11-开发辅助","skill":"11-开发辅助/安全审计六步法","file":"11-开发辅助/安全审计六步法/上游README.md","line":106,"target":"LICENSE","note":"目标不存在"},{"type":"short-skill-md","label":"SKILL.md 过短","severity":"warn","category":"00-通用技能","skill":"00-通用技能/grill-me","file":"00-通用技能/grill-me/SKILL.md","line":1,"target":"","note":"SKILL.md 仅 397 字符（阈值 500）"}]}</script>
+<script>
+(function () {
+  'use strict';
+  var tag = document.getElementById('health-data');
+  var tbody = document.getElementById('detail-rows');
+  if (!tag || !tbody) return;
+  var data;
+  try { data = JSON.parse(tag.textContent || '{}'); } catch (error) { return; }
+  var issues = Array.isArray(data.issues) ? data.issues : [];
+  var typeEl = document.getElementById('filter-type');
+  var categoryEl = document.getElementById('filter-category');
+  var severityEl = document.getElementById('filter-severity');
+  var queryEl = document.getElementById('filter-query');
+  var resetEl = document.getElementById('filter-reset');
+  var countEl = document.getElementById('detail-count');
+  var emptyEl = document.getElementById('detail-empty');
+  var state = { type: 'all', category: 'all', severity: 'all', query: '' };
+
+  function cell(text, className) {
+    var td = document.createElement('td');
+    td.textContent = text == null || text === '' ? '—' : String(text);
+    if (className) td.className = className;
+    return td;
+  }
+
+  function codeCell(text) {
+    var td = document.createElement('td');
+    if (text == null || text === '') { td.textContent = '—'; return td; }
+    var code = document.createElement('code');
+    code.textContent = String(text);
+    td.appendChild(code);
+    return td;
+  }
+
+  function targetCell(issue) {
+    var td = document.createElement('td');
+    if (issue.target) {
+      var code = document.createElement('code');
+      code.textContent = issue.target;
+      td.appendChild(code);
+    }
+    if (issue.note) {
+      var note = document.createElement('div');
+      note.className = 'row-note';
+      note.textContent = issue.note;
+      td.appendChild(note);
+    }
+    if (!issue.target && !issue.note) td.textContent = '—';
+    return td;
+  }
+
+  function badge(severity) {
+    var map = { error: '错误', warn: '警告', info: '提示' };
+    var span = document.createElement('span');
+    span.className = 'badge badge-' + severity;
+    span.textContent = map[severity] || severity;
+    return span;
+  }
+
+  function buildRow(issue) {
+    var tr = document.createElement('tr');
+    var tdSeverity = document.createElement('td');
+    tdSeverity.appendChild(badge(issue.severity));
+    tr.appendChild(tdSeverity);
+    tr.appendChild(cell(issue.label));
+    tr.appendChild(cell(issue.category));
+    tr.appendChild(codeCell(issue.skill));
+    tr.appendChild(codeCell(issue.line ? issue.file + ':' + issue.line : issue.file));
+    tr.appendChild(targetCell(issue));
+    return tr;
+  }
+
+  function matches(issue) {
+    if (state.type !== 'all' && issue.type !== state.type) return false;
+    if (state.category !== 'all' && issue.category !== state.category) return false;
+    if (state.severity !== 'all' && issue.severity !== state.severity) return false;
+    if (state.query) {
+      var haystack = [issue.skill, issue.file, issue.target, issue.note, issue.category, issue.label]
+        .join(' ').toLowerCase();
+      if (haystack.indexOf(state.query) === -1) return false;
+    }
+    return true;
+  }
+
+  function apply() {
+    var fragment = document.createDocumentFragment();
+    var shown = 0;
+    for (var i = 0; i < issues.length; i += 1) {
+      if (!matches(issues[i])) continue;
+      fragment.appendChild(buildRow(issues[i]));
+      shown += 1;
+    }
+    while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    tbody.appendChild(fragment);
+    if (countEl) countEl.textContent = '（显示 ' + shown + ' / ' + issues.length + ' 条）';
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  typeEl.addEventListener('change', function () { state.type = typeEl.value; apply(); });
+  categoryEl.addEventListener('change', function () { state.category = categoryEl.value; apply(); });
+  severityEl.addEventListener('change', function () { state.severity = severityEl.value; apply(); });
+  queryEl.addEventListener('input', function () { state.query = queryEl.value.trim().toLowerCase(); apply(); });
+  resetEl.addEventListener('click', function () {
+    state = { type: 'all', category: 'all', severity: 'all', query: '' };
+    typeEl.value = 'all';
+    categoryEl.value = 'all';
+    severityEl.value = 'all';
+    queryEl.value = '';
+    apply();
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>

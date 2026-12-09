@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-01-02T03:04:05",
+  "root": "<skills-root>",
+  "skillCount": 9,
+  "skills": [
+    {
+      "name": "alpha",
+      "folder": "alpha",
+      "category": "00-基础",
+      "dir": "00-基础\\alpha",
+      "description": "SECRET_TOKEN_ALPHA 不应出现在公开产物中",
+      "descLen": 30,
+      "hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "files": 3,
+      "hasRaw": true
+    },
+    {
+      "name": "beta",
+      "folder": "beta",
+      "category": "00-基础",
+      "dir": "00-基础\\beta",
+      "description": "SECRET_TOKEN_BETA 不应出现在公开产物中",
+      "descLen": 29,
+      "hash": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "files": 1,
+      "hasRaw": true
+    },
+    {
+      "name": "gamma",
+      "folder": "gamma",
+      "category": "00-基础",
+      "dir": "00-基础\\gamma",
+      "description": "SECRET_TOKEN_GAMMA 不应出现在公开产物中",
+      "descLen": 30,
+      "hash": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "files": 1,
+      "hasRaw": true
+    },
+    {
+      "name": "nested-x",
+      "folder": "nested",
+      "category": "00-基础",
+      "dir": "00-基础\\group\\skills\\nested",
+      "description": "SECRET_TOKEN_NESTED 不应出现在公开产物中",
+      "descLen": 30,
+      "hash": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+      "files": 1,
+      "hasRaw": true
+    },
+    {
+      "name": "shared-name",
+      "folder": "dup-a",
+      "category": "00-基础",
+      "dir": "00-基础\\dup-a",
+      "description": "SECRET_TOKEN_DUPA 不应出现在公开产物中",
+      "descLen": 28,
+      "hash": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+      "files": 1,
+      "hasRaw": true
+    },
+    {
+      "name": "shared-name",
+      "folder": "dup-b",
+      "category": "00-基础",
+      "dir": "00-基础\\dup-b",
+      "description": "SECRET_TOKEN_DUPB 不应出现在公开产物中",
+      "descLen": 28,
+      "hash": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "files": 1,
+      "hasRaw": true
+    },
+    {
+      "name": "eta",
+      "folder": "eta",
+      "category": "00-基础",
+      "dir": "00-基础\\eta",
+      "description": "SECRET_TOKEN_ETA 不应出现在公开产物中",
+      "descLen": 27,
+      "hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "files": 1,
+      "hasRaw": true
+    },
+    {
+      "name": "epsilon",
+      "folder": "epsilon",
+      "category": "00-基础",
+      "dir": "00-基础\\epsilon",
+      "description": "SECRET_TOKEN_EPSILON 不应出现在公开产物中",
+      "descLen": 31,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "files": 1,
+      "hasRaw": true
+    }
+  ],
+  "knowledge": [],
+  "duplicates": []
+}

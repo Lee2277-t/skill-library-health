@@ -1,0 +1,21 @@
+{
+  "name": "skill-library-health",
+  "version": "1.0.0",
+  "private": true,
+  "description": "只读的技能库健康看板：扫描 SKILL.md 与相对引用，输出 JSON / 中文 Markdown / 单文件离线 HTML。",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "report": "node scripts/health.mjs --skills <技能库根目录> --index <技能索引.json> --out report --docs docs"
+  },
+  "keywords": [
+    "skill-library",
+    "health-check",
+    "read-only",
+    "static-site"
+  ],
+  "license": "MIT"
+}
