@@ -4,7 +4,7 @@
     "name": "skill-library-health",
     "version": "1.0.0"
   },
-  "generatedAt": "2026-12-09T10:40:37.488Z",
+  "generatedAt": "2026-12-09T00:00:00.000Z",
   "mode": "index+scan",
   "options": {
     "shortThreshold": 500,
@@ -14,9 +14,9 @@
   "source": {
     "indexProvided": true,
     "indexVersion": "1.0.0",
-    "indexGenerated": "2026-12-09T12:31:23",
-    "indexDeclaredSkillCount": 179,
-    "indexEntries": 179,
+    "indexGenerated": "2026-12-09T20:18:47",
+    "indexDeclaredSkillCount": 203,
+    "indexEntries": 203,
     "indexDuplicateContentGroups": 0,
     "indexEntriesWithoutSkill": 0,
     "unitsWithoutIndex": 0
@@ -42,9 +42,9 @@
     "formula": "score = max(0, 100 - Σ min(cap, per × issueCount))；单类扣分保留 2 位小数，总分保留 1 位小数；A≥95，B≥85，C≥70，D<70"
   },
   "aggregates": {
-    "skills": 179,
-    "categories": 14,
-    "markdownFiles": 1795,
+    "skills": 203,
+    "categories": 15,
+    "markdownFiles": 1820,
     "links": {
       "total": 2516,
       "local": 1724,
@@ -55,9 +55,9 @@
       "image": 27
     },
     "skillMd": {
-      "totalChars": 1395747,
-      "avgChars": 7797,
-      "medianChars": 6147,
+      "totalChars": 1429763,
+      "avgChars": 7043,
+      "medianChars": 5317,
       "minChars": 397,
       "maxChars": 36574,
       "shortThreshold": 500
@@ -77,7 +77,7 @@
       "absolutePathLinks": 0,
       "outsideLibraryLinks": 0,
       "skillsWithIssues": 9,
-      "cleanSkills": 170
+      "cleanSkills": 194
     },
     "scanSkipped": {
       "excludedDirs": 5,
@@ -89,7 +89,7 @@
     {
       "category": "00-通用技能",
       "skills": 38,
-      "share": 0.2123,
+      "share": 0.1872,
       "shortSkillMd": 1,
       "deadLinks": 2,
       "frontmatterIssues": 0
@@ -97,7 +97,7 @@
     {
       "category": "01-图片与游戏素材",
       "skills": 7,
-      "share": 0.0391,
+      "share": 0.0345,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -105,7 +105,7 @@
     {
       "category": "02-微信小程序",
       "skills": 4,
-      "share": 0.0223,
+      "share": 0.0197,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -113,7 +113,7 @@
     {
       "category": "03-桌面应用与桌宠",
       "skills": 5,
-      "share": 0.0279,
+      "share": 0.0246,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -121,7 +121,7 @@
     {
       "category": "04-本地网页工具交付",
       "skills": 6,
-      "share": 0.0335,
+      "share": 0.0296,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -129,7 +129,7 @@
     {
       "category": "05-Windows桌面工具",
       "skills": 2,
-      "share": 0.0112,
+      "share": 0.0099,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -137,7 +137,7 @@
     {
       "category": "06-翻译与双语文档",
       "skills": 4,
-      "share": 0.0223,
+      "share": 0.0197,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -145,7 +145,7 @@
     {
       "category": "07-游戏开发",
       "skills": 1,
-      "share": 0.0056,
+      "share": 0.0049,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -153,7 +153,7 @@
     {
       "category": "08-办公文档",
       "skills": 29,
-      "share": 0.162,
+      "share": 0.1429,
       "shortSkillMd": 0,
       "deadLinks": 2,
       "frontmatterIssues": 0
@@ -161,7 +161,7 @@
     {
       "category": "09-设计与创意",
       "skills": 32,
-      "share": 0.1788,
+      "share": 0.1576,
       "shortSkillMd": 0,
       "deadLinks": 8,
       "frontmatterIssues": 0
@@ -169,7 +169,7 @@
     {
       "category": "10-网站与部署",
       "skills": 32,
-      "share": 0.1788,
+      "share": 0.1576,
       "shortSkillMd": 0,
       "deadLinks": 16,
       "frontmatterIssues": 0
@@ -177,7 +177,7 @@
     {
       "category": "11-开发辅助",
       "skills": 9,
-      "share": 0.0503,
+      "share": 0.0443,
       "shortSkillMd": 0,
       "deadLinks": 1,
       "frontmatterIssues": 0
@@ -185,7 +185,7 @@
     {
       "category": "12-平台集成",
       "skills": 9,
-      "share": 0.0503,
+      "share": 0.0443,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
@@ -193,7 +193,15 @@
     {
       "category": "13-外部开源资源",
       "skills": 1,
-      "share": 0.0056,
+      "share": 0.0049,
+      "shortSkillMd": 0,
+      "deadLinks": 0,
+      "frontmatterIssues": 0
+    },
+    {
+      "category": "14-本机项目",
+      "skills": 24,
+      "share": 0.1182,
       "shortSkillMd": 0,
       "deadLinks": 0,
       "frontmatterIssues": 0
