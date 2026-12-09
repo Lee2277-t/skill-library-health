@@ -17,5 +17,9 @@
     "read-only",
     "static-site"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lee2277-t/skill-library-health.git"
+  }
 }
