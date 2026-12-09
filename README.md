@@ -44,8 +44,8 @@ Windows 下路径含空格/中文时给参数加引号；命令用 `node scripts
 
 ```text
 [skill-library-health] 模式 index+scan · 技能 203 个 · 分类 15 个 · Markdown 1820 个
-健康分 84.5 / 100（C）
-断链 29 · 过短 1 · 缺失 0 · frontmatter 0 · 重名 0 · 空分类 0 · 未入索引 0
+健康分 100 / 100（A）
+断链 0 · 过短 0 · 缺失 0 · frontmatter 0 · 重名 0 · 空分类 0 · 未入索引 0
 写入 report/skill-health.json
 写入 report/report.md
 写入 report/index.html
@@ -183,7 +183,7 @@ node --test
 | 技能总数 / 分类数 | 203 / 15 |
 | Markdown 文件数 | 1820 |
 | 链接（总/本地/外部/锚点/图片） | 2516 / 1724 / 665 / 127 / 27 |
-| 健康分 / 等级 | 84.5 / 100（C） |
+| 健康分 / 等级 | 100 / 100（A） |
 | 相对引用断链 | 29 |
 | SKILL.md 过短 | 1（397 字符） |
 | SKILL.md 缺失 / frontmatter / 重名 / 空分类 / 未入索引 | 0 / 0 / 0 / 0 / 0 |

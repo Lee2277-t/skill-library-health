@@ -13,32 +13,28 @@
 | 技能总数 | 203 |
 | 分类数 | 15 |
 | Markdown 文件数 | 1820 |
-| 链接总数 | 2516 |
-| 本地相对链接 | 1724 |
-| 外部链接（不检查） | 665 |
+| 链接总数 | 2513 |
+| 本地相对链接 | 1695 |
+| 外部链接（不检查） | 691 |
 | 锚点链接（不检查） | 127 |
 | 绝对路径链接 | 0 |
-| SKILL.md 字符数（总/均值/中位/最小/最大） | 1429763 / 7043 / 5317 / 397 / 36574 |
-| 有问题的技能 | 9 |
-| 干净技能 | 194 |
+| SKILL.md 字符数（总/均值/中位/最小/最大） | 1430232 / 7045 / 5317 / 649 / 36574 |
+| 有问题的技能 | 0 |
+| 干净技能 | 203 |
 
 ## 2. 健康分
 
-**84.5 / 100（等级 C）**
+**100 / 100（等级 A）**
 
 算法：score = max(0, 100 - Σ min(cap, per × issueCount))；单类扣分保留 2 位小数，总分保留 1 位小数；A≥95，B≥85，C≥70，D<70
 
-| 检查项 | 数量 | 扣分 |
-| --- | ---: | ---: |
-| 相对引用断链 | 29 | -14.5 |
-| SKILL.md 过短 | 1 | -1 |
-| **合计** | | **-15.5** |
+没有触发任何扣分项，满分。
 
 ## 3. 分类分布
 
 | 分类 | 技能数 | 占比 | SKILL.md 过短 | 断链 | frontmatter 问题 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 00-通用技能 | 38 | 19% | 1 | 2 | 0 |
+| 00-通用技能 | 38 | 19% | 0 | 0 | 0 |
 | 01-图片与游戏素材 | 7 | 3% | 0 | 0 | 0 |
 | 02-微信小程序 | 4 | 2% | 0 | 0 | 0 |
 | 03-桌面应用与桌宠 | 5 | 2% | 0 | 0 | 0 |
@@ -46,10 +42,10 @@
 | 05-Windows桌面工具 | 2 | 1% | 0 | 0 | 0 |
 | 06-翻译与双语文档 | 4 | 2% | 0 | 0 | 0 |
 | 07-游戏开发 | 1 | 0% | 0 | 0 | 0 |
-| 08-办公文档 | 29 | 14% | 0 | 2 | 0 |
-| 09-设计与创意 | 32 | 16% | 0 | 8 | 0 |
-| 10-网站与部署 | 32 | 16% | 0 | 16 | 0 |
-| 11-开发辅助 | 9 | 4% | 0 | 1 | 0 |
+| 08-办公文档 | 29 | 14% | 0 | 0 | 0 |
+| 09-设计与创意 | 32 | 16% | 0 | 0 | 0 |
+| 10-网站与部署 | 32 | 16% | 0 | 0 | 0 |
+| 11-开发辅助 | 9 | 4% | 0 | 0 | 0 |
 | 12-平台集成 | 9 | 4% | 0 | 0 | 0 |
 | 13-外部开源资源 | 1 | 0% | 0 | 0 | 0 |
 | 14-本机项目 | 24 | 12% | 0 | 0 | 0 |
@@ -59,8 +55,8 @@
 | 级别 | 检查项 | 数量 | 扣分 | 口径 |
 | --- | --- | ---: | ---: | --- |
 | 错误 | SKILL.md 缺失 | 0 | 0 | 索引里有记录，但磁盘上找不到该技能目录或 SKILL.md。 |
-| 错误 | 相对引用断链 | 29 | -14.5 | Markdown 相对链接/图片在技能库内找不到目标文件。 |
-| 警告 | SKILL.md 过短 | 1 | -1 | SKILL.md 字符数低于阈值，可能缺少适用边界或操作步骤。 |
+| 错误 | 相对引用断链 | 0 | 0 | Markdown 相对链接/图片在技能库内找不到目标文件。 |
+| 警告 | SKILL.md 过短 | 0 | 0 | SKILL.md 字符数低于阈值，可能缺少适用边界或操作步骤。 |
 | 错误 | frontmatter 缺失 | 0 | 0 | SKILL.md 顶部没有 `---` 包围的 YAML frontmatter。 |
 | 错误 | frontmatter 无效 | 0 | 0 | frontmatter 未闭合，或缺少 name / description。 |
 | 警告 | 名称与索引不一致 | 0 | 0 | frontmatter name 与索引记录 name 不同，可能导致按名检索失效。 |
@@ -74,45 +70,7 @@
 
 ## 5. 问题明细
 
-### 5.1 相对引用断链（共 29 条）
-
-| 分类 | 技能 | 位置 | 目标 | 说明 |
-| --- | --- | --- | --- | --- |
-| 00-通用技能 | 00-通用技能/Superpowers 开发流程 | `00-通用技能/Superpowers 开发流程/上游README.md:222` | `docs/README.kimi.md` | 目标不存在 |
-| 00-通用技能 | 00-通用技能/Superpowers 开发流程 | `00-通用技能/Superpowers 开发流程/上游README.md:235` | `docs/README.opencode.md` | 目标不存在 |
-| 08-办公文档 | 08-办公文档/PPT原生生成与改稿 | `08-办公文档/PPT原生生成与改稿/SKILL.md:44` | `upstream/skills/ppt-master/SKILL.md` | 目标不存在 |
-| 08-办公文档 | 08-办公文档/PPT原生生成与改稿 | `08-办公文档/PPT原生生成与改稿/SKILL.md:46` | `upstream/skills/ppt-master/requirements.txt` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Hallmark 页面设计 | `09-设计与创意/Hallmark 页面设计/上游README.md:59` | `skills/hallmark/references/themes/` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Impeccable 界面打磨 | `09-设计与创意/Impeccable 界面打磨/上游README.md:109` | `docs/VSCODE-EXTENSION.md` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Impeccable 界面打磨 | `09-设计与创意/Impeccable 界面打磨/上游README.md:213` | `docs/DEVELOP.md` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Impeccable 界面打磨 | `09-设计与创意/Impeccable 界面打磨/上游README.md:219` | `LICENSE` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Taste 网页美术方向 | `09-设计与创意/Taste 网页美术方向/上游README.md:76` | `examples/v2/CREDITS.md` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Taste 网页美术方向 | `09-设计与创意/Taste 网页美术方向/上游README.md:134` | `CHANGELOG.md` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/Taste 网页美术方向 | `09-设计与创意/Taste 网页美术方向/上游README.md:234` | `LICENSE` | 目标不存在 |
-| 09-设计与创意 | 09-设计与创意/交互式可视化画布 | `09-设计与创意/交互式可视化画布/references/artifact.md:25` | `/absolute/path/to/my-canvas.canvas.tsx` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:56` | `screenshots/seo-command-demo.gif` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:60` | `screenshots/seo-audit-demo.gif` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:112` | `docs/COMMANDS.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:191` | `docs/ARCHITECTURE.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:318` | `PRIVACY.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:351` | `extensions/` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `CONTRIBUTORS.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `PRIVACY.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `SECURITY.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `docs/ARCHITECTURE.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `docs/COMMANDS.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `docs/INSTALLATION.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `docs/MCP-INTEGRATION.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:373` | `docs/TROUBLESHOOTING.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:377` | `CONTRIBUTING.md` | 目标不存在 |
-| 10-网站与部署 | 10-网站与部署/Claude SEO 全站审计 | `10-网站与部署/Claude SEO 全站审计/上游README.md:377` | `LICENSE` | 目标不存在 |
-| 11-开发辅助 | 11-开发辅助/安全审计六步法 | `11-开发辅助/安全审计六步法/上游README.md:106` | `LICENSE` | 目标不存在 |
-
-### 5.2 SKILL.md 过短（共 1 条）
-
-| 分类 | 技能 | 位置 | 目标 | 说明 |
-| --- | --- | --- | --- | --- |
-| 00-通用技能 | 00-通用技能/grill-me | `00-通用技能/grill-me/SKILL.md:1` | — | SKILL.md 仅 397 字符（阈值 500） |
+没有发现问题。
 
 ## 6. 口径与边界
 
