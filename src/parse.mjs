@@ -9,6 +9,15 @@ export function stripBom(text) {
 }
 
 /**
+ * 把 CRLF / CR 统一成 LF。
+ * 字符数统计必须与检出时的换行风格无关：同一个文件在 Windows（core.autocrlf=true 检出 CRLF）
+ * 和 Linux（检出 LF）上必须得到同一个数字。
+ */
+export function normalizeEol(text) {
+  return String(text ?? '').replace(/\r\n?/g, '\n')
+}
+
+/**
  * 解析 SKILL.md 顶部的 YAML frontmatter。
  *
  * 返回：
