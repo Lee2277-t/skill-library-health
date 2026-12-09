@@ -7,6 +7,7 @@ import {
   classifyTarget,
   dirnamePosix,
   extractMarkdownLinks,
+  normalizeEol,
   normalizeLinkPath,
   parseFrontmatter,
   resolveRelativePath,
@@ -190,7 +191,10 @@ export function analyzeLibrary(options) {
         : Array.isArray(description)
           ? description.length > 0
           : description != null
-    unit.skillMdChars = stripBom(text).length
+    // 先去掉 BOM 并把 CRLF/CR 归一成 LF 再数字符：
+    // 否则同一个 SKILL.md 在 Windows（CRLF 检出）会比 Linux（LF 检出）多算每行 1 个字符，
+    // 过短阈值与 minChars/avgChars/medianChars 会随平台漂移。
+    unit.skillMdChars = stripBom(normalizeEol(text)).length
     unit.frontmatter = fm
     unit.frontmatterName = frontmatterName
     unit.hasDescription = hasDescription
