@@ -1,0 +1,6 @@
+# 换行风格必须由仓库固定，不能由平台的 core.autocrlf 决定：
+# 否则同一份测试夹具在 Windows 检出 CRLF、在 Linux 检出 LF，断言结果就随平台漂移。
+#
+# zeta 是「CRLF 也能解析」的回归夹具，测试里会断言读到 \r\n。
+# 不钉死 eol 的话 git 提交时会把 CRLF 归一成 LF，Linux（GitHub Actions）检出后这条回归测试恒为假。
+test/fixtures/mini/skills/*/zeta/SKILL.md text eol=crlf
