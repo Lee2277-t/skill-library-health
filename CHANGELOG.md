@@ -2,6 +2,18 @@
 
 本项目的版本记录遵循 Keep a Changelog 的基本格式，版本号遵循 SemVer。
 
+## [Unreleased] - 2026-12-10
+
+### 修复
+
+- 索引路径归一不再依赖 `path.sep`：之前用 `split(path.sep).join('/')`，在 Linux 上 `path.sep === '/'`，索引里的反斜杠原样保留，导致索引目录与磁盘相对路径全部对不上（CI 上表现为 `missingSkillMd`/`orphanSkills` 虚高、健康分漂移）。
+- SKILL.md 字符数改为先归一换行再计数：之前把 `\r` 也算进字符数，同一份技能库在 CRLF 检出的 Windows 上会多算「行数」个字符（真实库 79 vs 71 的偏差）。
+- `test/fixtures/mini/skills/*/zeta/SKILL.md` 用 `.gitattributes` 固定 `eol=crlf`，它本来就是「BOM+CRLF 也能解析」的回归夹具，之前被 autocrlf 归一成 LF 后断言恒假。
+
+### 变更
+
+- 示例产物按当前技能库重算：203 个技能 / 15 个分类 / 1820 个 Markdown，健康分 100（A）。
+
 ## [1.0.0] - 2026-12-09
 
 ### 新增
