@@ -4,7 +4,7 @@
     "name": "skill-library-health",
     "version": "1.0.0"
   },
-  "generatedAt": "2026-12-09T00:00:00.000Z",
+  "generatedAt": "2026-12-10T00:00:00.000Z",
   "mode": "index+scan",
   "options": {
     "shortThreshold": 500,
@@ -42,10 +42,10 @@
       "image": 25
     },
     "skillMd": {
-      "totalChars": 1430232,
-      "avgChars": 7045,
+      "totalChars": 1424273,
+      "avgChars": 7016,
       "medianChars": 5317,
-      "minChars": 649,
+      "minChars": 627,
       "maxChars": 36574,
       "shortThreshold": 500
     },
