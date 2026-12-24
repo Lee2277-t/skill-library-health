@@ -1,5 +1,7 @@
 # skill-library-health — 技能库只读健康看板
 
+**中文** · [English](README.en.md)
+
 只读扫描本地技能库（`SKILL.md` + Markdown 相对引用），输出 **JSON 健康数据 + 中文 Markdown 报告 + 单文件离线 HTML 看板**。
 零第三方依赖，只用 Node 内置模块；运行时不联网、不写被扫描目录。
 
