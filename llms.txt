@@ -1,0 +1,8 @@
+# skill-library-health
+
+> Zero-dependency read-only health dashboard & auditor for local `SKILL.md` libraries. Scans structure, frontmatter validity, duplicate names, empty categories, dead/case-mismatched/absolute-path links, and index consistency. Outputs JSON, Markdown, standalone HTML dashboard, and **SARIF 2.1.0** (`--sarif`).
+
+## CLI
+
+- `node scripts/health.mjs --skills <skills-dir> [--index <index.json>] [--out report] [--docs docs] [--sarif] [--short-threshold 500]`
+- Tests: `node --test`

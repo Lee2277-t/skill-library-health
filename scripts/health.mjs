@@ -6,6 +6,7 @@ import path from 'node:path'
 import { analyzeLibrary } from '../src/checks.mjs'
 import { renderDashboard } from '../src/html.mjs'
 import { renderMarkdown } from '../src/report.mjs'
+import { renderSarif } from '../src/sarif.mjs'
 import { TOOL_NAME, TOOL_VERSION } from '../src/version.mjs'
 
 class UsageError extends Error {}
@@ -21,6 +22,7 @@ const USAGE = `${TOOL_NAME} ${TOOL_VERSION} — 技能库只读健康看板
   --index <file>        技能索引 JSON；省略则只做目录扫描（跳过索引一致性检查）
   --out <dir>           报告输出目录，默认 report（写 JSON + Markdown + HTML）
   --docs <dir>          额外输出静态站目录（写 index.html 与 .nojekyll，供 GitHub Pages）
+  --sarif               额外输出 SARIF 2.1.0 文件（skill-health.sarif，供 GitHub Code Scanning）
   --short-threshold <n> SKILL.md 过短阈值（字符），默认 500
   --max-details <n>     每类问题最多输出多少条明细，默认 100（聚合数字不受影响）
   --now <iso>           固定生成时间（ISO 字符串），用于可复现对比
@@ -41,6 +43,7 @@ function parseArgs(argv) {
     index: null,
     out: 'report',
     docs: null,
+    sarif: false,
     shortThreshold: 500,
     maxDetails: 100,
     now: null,
@@ -83,6 +86,9 @@ function parseArgs(argv) {
         break
       case '--docs':
         options.docs = takeValue()
+        break
+      case '--sarif':
+        options.sarif = true
         break
       case '--short-threshold':
         options.shortThreshold = parsePositiveInt(key, takeValue())
@@ -155,6 +161,11 @@ function main(argv) {
   writeFile(htmlPath, renderDashboard(health))
 
   const written = [jsonPath, mdPath, htmlPath]
+  if (options.sarif) {
+    const sarifPath = path.join(outDir, 'skill-health.sarif')
+    writeFile(sarifPath, `${JSON.stringify(renderSarif(health), null, 2)}\n`)
+    written.push(sarifPath)
+  }
   if (options.docs) {
     const docsDir = path.resolve(options.docs)
     const docsHtml = path.join(docsDir, 'index.html')
